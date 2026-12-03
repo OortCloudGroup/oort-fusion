@@ -725,6 +725,11 @@
     .hw-card strong { font-size: 14px; font-weight: 600; color: var(--ink-primary); line-height: 1.3; }
     .hw-card span { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-muted); line-height: 1.35; }
 
+    .hw-grid.hw-grid-compatible { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .hw-grid-compatible .hw-card { padding: 16px 12px; }
+    .hw-grid-compatible .hw-img-stage { height: 112px; padding: 8px; }
+    .hw-grid-compatible .hw-img-stage img { max-height: 96px; }
+
     /* Monochrome Vendor Grid */
     .vendor-strip { margin-top: 24px; padding: 24px 26px; border: 1px solid var(--rail-line); background: #ffffff; display: flex; flex-direction: column; gap: 16px; }
     .vendor-stat strong { font-family: var(--font-serif); font-size: 19px; font-weight: 600; color: var(--ink-primary); margin-right: 10px; }
@@ -1040,6 +1045,7 @@
       .bk-app-row, .bk-paas-grid, .bk-infra-grid { grid-template-columns: 1fr; }
       .bk-app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .bk-access-grid, .detail-quad-grid, .design-gallery-grid, .hw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hw-grid.hw-grid-compatible { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .detail-quad-card + .detail-quad-card { border-left: none; border-top: 1px solid var(--grid-line); }
       .bk-loc-card { grid-column: 1 / -1; }
       .matrix-row, .matrix-footer-bar { grid-template-columns: 1fr; gap: 12px; }
@@ -1067,6 +1073,10 @@
       .bk-app-grid, .bk-access-grid, .bk-esb-top, .scene-tabs, .design-gallery-grid, .detail-quad-grid, .hw-grid { grid-template-columns: 1fr; }
       .comp-node-grid, .sys-term-grid, .vendor-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bk-connector-row, .bk-emerald-bus { padding-left: 0; }
+      .hw-block-compatible { padding: 14px; }
+      .hw-grid-compatible .hw-card { padding: 12px 8px; gap: 8px; }
+      .hw-grid-compatible .hw-img-stage { height: 92px; padding: 6px; }
+      .hw-grid-compatible .hw-img-stage img { max-height: 80px; }
       .btn-nav-ghost { display: none; }
       .footer-meta { text-align: left; }
     }
@@ -2091,6 +2101,64 @@
               </div>
             </div>
           </div>
+
+          <section class="hw-block hw-block-compatible" aria-labelledby="compatible-hardware-title">
+            <div class="hw-block-head">
+              <h3 id="compatible-hardware-title">可适配硬件</h3>
+            </div>
+            <div class="hw-grid hw-grid-compatible">
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-bodycam.png" alt="" loading="lazy" /></div>
+                <strong>4G/5G 执法记录仪</strong>
+                <span>视频回传 · 实时定位</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-drone.png" alt="" loading="lazy" /></div>
+                <strong>警用无人机</strong>
+                <span>高空图传 · 应急侦察</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-dome.png" alt="" loading="lazy" /></div>
+                <strong>4G/5G 移动布控球</strong>
+                <span>快速布防 · 云台控制</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-camera.png" alt="" loading="lazy" /></div>
+                <strong>固定视频监控</strong>
+                <span>天网 / 卡口统一调阅</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-pdt-radio.png" alt="" loading="lazy" /></div>
+                <strong>350M PDT 对讲机</strong>
+                <span>宽窄融合 · 集群互通</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-vehicle-radio.png" alt="" loading="lazy" /></div>
+                <strong>车载集群电台</strong>
+                <span>移动专网 · 组呼调度</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-ar-glasses.png" alt="" loading="lazy" /></div>
+                <strong>AR 智能眼镜</strong>
+                <span>第一视角 · 远程指导</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-police-car.png" alt="" loading="lazy" /></div>
+                <strong>智慧警车</strong>
+                <span>车载图传 · 移动中枢</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-satellite.png" alt="" loading="lazy" /></div>
+                <strong>天通卫星终端</strong>
+                <span>无网应急 · 卫星定位</span>
+              </div>
+              <div class="hw-card">
+                <div class="hw-img-stage"><img src="assets/ppt-showcase/hardware/hw-conference.png" alt="" loading="lazy" /></div>
+                <strong>高清视频会议终端</strong>
+                <span>多方会商 · 视讯融合</span>
+              </div>
+            </div>
+          </section>
         </div>
 
         <!-- Ecosystem Real Vendor Logo Wall (Real Logos from Slide 12) -->
@@ -2101,7 +2169,7 @@
               <span>覆盖主流安防监控、集群对讲与视频会议生态（沿用原方案对接口径）</span>
             </div>
           </div>
-          <div class="vendor-logo-grid" aria-label="代表性对接厂商 Logo 墙">
+          <div class="vendor-logo-grid" aria-label="代表性对接厂商与产品标识">
             <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-motorola.png" alt="Motorola" loading="lazy" /></div>
             <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-hytera.png" alt="Hytera 海能达" loading="lazy" /></div>
             <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-hikvision.png" alt="海康威视 HIKVISION" loading="lazy" /></div>
@@ -2115,7 +2183,7 @@
             <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-polycom.png" alt="宝利通 Polycom" loading="lazy" /></div>
             <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-telecom.png" alt="中国电信天翼对讲" loading="lazy" /></div>
             <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-kenwood.png" alt="建伍 KENWOOD" loading="lazy" /></div>
-            <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-bfdx.png" alt="北峰 BFDX" loading="lazy" /></div>
+            <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-vlstream.svg" alt="VLStream" loading="lazy" /></div>
             <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-infinova.png" alt="英飞拓 Infinova" loading="lazy" /></div>
             <div class="vendor-logo-tile"><img src="assets/ppt-showcase/logos/logo-vimicro.png" alt="中星微电子 VIMICRO" loading="lazy" /></div>
           </div>
